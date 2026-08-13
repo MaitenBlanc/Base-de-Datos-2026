@@ -87,8 +87,8 @@ SELECT
 FROM empleado;
 
 /* d) */
-SELECT * 
-FROM empleado
+SELECT COUNT(*) 
+FROM empleado e
 WHERE sueldo > 20000;
 
 /* e) */
@@ -121,13 +121,13 @@ FROM trabajapara t, departamento d
 WHERE d.nombre = 'PRODUCCION' AND t.codigo = d.codigo
 
 /* g) */
-SELECT e.nombre FROM empleado e
+SELECT e.nombre, e.apellido FROM empleado e
 JOIN trabajapara t ON e.dni = t.dni
 JOIN departamento d ON t.codigo = d.codigo
 WHERE d.nombre = 'DEPOSITO' AND t.horas >= 20
 
 /* Otra forma */
-SELECT e.nombre FROM empleado e, trabajapara t, departamento d 
+SELECT e.nombre, e.apellido FROM empleado e, trabajapara t, departamento d 
 WHERE d.nombre = 'DEPOSITO' 
 AND t.horas >= 20
 AND t.codigo = d.codigo
