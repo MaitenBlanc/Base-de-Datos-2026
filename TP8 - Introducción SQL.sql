@@ -1,3 +1,4 @@
+
 /* Ejercicio 1 */
 CREATE TABLE empleado (
 	DNI INT PRIMARY KEY,
@@ -146,6 +147,14 @@ JOIN trabajapara t ON e.dni = t.dni
 JOIN departamento d ON t.codigo = d.codigo
 WHERE d.nombre = 'IT'
 
+/* Otra forma */
+SELECT 
+ROUND(AVG(e.sueldo), 2) AS promedio_it 
+FROM empleado e, trabajapara t, departamento d 
+WHERE d.nombre = 'IT' 
+AND e.dni = t.dni 
+AND t.codigo = d.codigo
+
 /* f) */
 SELECT 
 SUM(horas)
@@ -153,8 +162,21 @@ FROM trabajapara t
 JOIN departamento d ON t.codigo = d.codigo
 WHERE d.nombre = 'PRODUCCION'
 
+/* Otra forma */
+SELECT 
+SUM(horas)
+FROM trabajapara t, departamento d 
+WHERE d.nombre = 'PRODUCCION' AND t.codigo = d.codigo
+
 /* g) */
 SELECT e.nombre FROM empleado e
 JOIN trabajapara t ON e.dni = t.dni
 JOIN departamento d ON t.codigo = d.codigo
 WHERE d.nombre = 'DEPOSITO' AND t.horas >= 20
+
+/* Otra forma */
+SELECT e.nombre FROM empleado e, trabajapara t, departamento d 
+WHERE d.nombre = 'DEPOSITO' 
+AND t.horas >= 20
+AND t.codigo = d.codigo
+AND e.dni = t.dni
